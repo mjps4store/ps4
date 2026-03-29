@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MJ PS4 STORE</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+<style>
+:root {
+--ps4-blue: #0066cc;
+--ps4-dark: #0a0e1a;
+--ps4-card: #111827;
+--ps4-accent: #3b82f6;
+--ps4-gold: #fbbf24;
+--ps4-gray: #9ca3af;
+--ps4-white: #ffffff;
+--ps4-gradient: linear-gradient(145deg, #2563eb, #3b82f6);
+--ps4-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+--ps4-border: rgba(59, 130, 246, 0.3);
+--safe-area-top: env(safe-area-inset-top);
+--safe-area-bottom: env(safe-area-inset-bottom);
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+html {
+height: 100%;
+overflow-x: hidden;
+}
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+background: var(--ps4-dark);
+color: var(--ps4-white);
+min-height: 100vh;
+overflow-x: hidden;
+padding-bottom: calc(60px + var(--safe-area-bottom));
+padding-top: var(--safe-area-top);
+}
+header {
+background: #0f172a;
+padding: 12px 16px;
+position: sticky;
+top: 0;
+z-index: 100;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 2px solid var(--ps4-gold);
+min-height: 60px;
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.ps4-brand {
+display: flex;
+align-items: center;
+gap: 12px;
+min-width: 0;
+}
+.ps4-logo-icon {
+width: 42px;
+height: 42px;
+background: var(--ps4-gradient);
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+color: white;
+font-weight: bold;
+flex-shrink: 0;
+overflow: hidden;
+box-shadow: 0 4px 10px rgba(59,130,246,0.3);
+}
+.ps4-logo-icon img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 12px;
+}
+.brand-text {
+min-width: 0;
+overflow: hidden;
+}
+.brand-title {
+font-size: 16px;
+font-weight: 800;
+background: var(--ps4-gradient);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+letter-spacing: 0.5px;
+}
+.brand-subtitle {
+font-size: 9px;
+color: var(--ps4-accent);
+letter-spacing: 1px;
+text-transform: uppercase;
+font-weight: 600;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+opacity: 0.8;
+}
+.header-controls {
+display: flex;
+gap: 8px;
+flex-shrink: 0;
+}
+.control-btn {
+width: 40px;
+height: 40px;
+border-radius: 12px;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.1);
+color: white;
+font-size: 14px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+touch-action: manipulation;
+transition: all 0.2s ease;
+}
+.control-btn:active {
+background: rgba(255, 255, 255, 0.15);
+transform: scale(0.95);
+}
+.control-btn:nth-child(1) { background: linear-gradient(135deg, #6b46c1, #805ad5); }
+.control-btn:nth-child(2) { background: linear-gradient(135deg, #059669, #10b981); }
+.control-btn:nth-child(3) { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+.control-btn:nth-child(4) { background: linear-gradient(135deg, #b45309, #d97706); }
+
+.tabs-container {
+background: #0f172a;
+padding: 10px 16px;
+display: flex;
+gap: 10px;
+border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+position: sticky;
+top: 60px;
+z-index: 95;
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+}
+.tab-btn {
+flex: 1;
+padding: 12px;
+border-radius: 12px;
+background: #1e293b;
+color: var(--ps4-gray);
+border: 1px solid transparent;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+transition: all 0.2s ease;
+}
+.tab-btn.active {
+background: var(--ps4-gradient);
+color: white;
+border-color: var(--ps4-accent);
+box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+.tab-btn i {
+font-size: 16px;
+}
+.tab-content {
+display: none;
+animation: fadeIn 0.3s ease-out;
+}
+.tab-content.active {
+display: block;
+}
+
+.search-container {
+padding: 16px 16px;
+background: #0f172a;
+}
+.search-wrapper {
+position: relative;
+width: 100%;
+max-width: 600px;
+margin: 0 auto;
+}
+#search, #search-ps2 {
+width: 100%;
+padding: 14px 20px 14px 48px;
+border-radius: 16px;
+border: 1px solid var(--ps4-border);
+background: #1e293b;
+color: var(--ps4-white);
+font-size: 15px;
+font-family: inherit;
+transition: all 0.3s ease;
+}
+#search:focus, #search-ps2:focus {
+outline: none;
+border-color: var(--ps4-accent);
+box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+background: #1e293b;
+}
+#search::placeholder, #search-ps2::placeholder {
+color: #64748b;
+}
+.search-icon {
+position: absolute;
+left: 18px;
+top: 50%;
+transform: translateY(-50%);
+color: var(--ps4-accent);
+font-size: 16px;
+pointer-events: none;
+}
+.filters-container {
+padding: 0 16px 16px;
+position: sticky;
+top: 120px;
+z-index: 90;
+background: #0f172a;
+}
+.filters-grid {
+display: flex;
+gap: 8px;
+overflow-x: auto;
+padding: 8px 0;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none;
+-ms-overflow-style: none;
+}
+.filters-grid::-webkit-scrollbar {
+display: none;
+height: 0;
+}
+.filter-btn {
+padding: 10px 16px;
+border-radius: 12px;
+background: #1e293b;
+color: var(--ps4-gray);
+border: 1px solid transparent;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+white-space: nowrap;
+display: flex;
+align-items: center;
+gap: 6px;
+touch-action: manipulation;
+flex-shrink: 0;
+transition: all 0.2s ease;
+}
+.filter-btn:active {
+transform: scale(0.95);
+}
+.filter-btn.active {
+background: var(--ps4-gradient);
+color: white;
+border-color: transparent;
+}
+.ptbr-subfilters {
+display: none;
+padding: 0 16px 16px;
+background: #0f172a;
+border-top: 1px solid rgba(59,130,246,0.2);
+}
+.ptbr-subfilters.active {
+display: block;
+animation: slideDown 0.3s ease-out;
+}
+.subfilters-grid {
+display: flex;
+gap: 8px;
+overflow-x: auto;
+padding: 8px 0;
+-webkit-overflow-scrolling: touch;
+}
+.subfilter-btn {
+padding: 10px 16px;
+border-radius: 12px;
+background: #1e293b;
+color: var(--ps4-gray);
+border: 1px solid transparent;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+white-space: nowrap;
+display: flex;
+align-items: center;
+gap: 6px;
+touch-action: manipulation;
+flex-shrink: 0;
+transition: all 0.2s ease;
+}
+.subfilter-btn:active {
+transform: scale(0.95);
+}
+.subfilter-btn.active {
+background: linear-gradient(135deg, #10b981, #34d399);
+color: white;
+}
+.subfilter-btn.dublado.active { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+.subfilter-btn.legendado.active { background: linear-gradient(135deg, #b45309, #d97706); }
+@keyframes slideDown {
+from { opacity: 0; transform: translateY(-10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.games-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+padding: 16px;
+padding-bottom: 80px;
+max-width: 1200px;
+margin: 0 auto;
+}
+.game-card {
+background: var(--ps4-card);
+border-radius: 20px;
+overflow: hidden;
+box-shadow: var(--ps4-shadow);
+border: 1px solid var(--ps4-border);
+height: 100%;
+display: flex;
+flex-direction: column;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+touch-action: manipulation;
+position: relative;
+}
+.game-card:active {
+transform: scale(0.98);
+box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.game-cover-container {
+position: relative;
+width: 100%;
+height: 160px;
+overflow: hidden;
+background: linear-gradient(45deg, #1e293b, #0f172a);
+}
+.game-cover {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.5s ease;
+}
+.game-card:hover .game-cover {
+transform: scale(1.1);
+}
+.game-badges {
+position: absolute;
+top: 8px;
+left: 8px;
+display: flex;
+flex-direction: column;
+gap: 4px;
+z-index: 2;
+}
+.region-badge {
+background: rgba(0, 0, 0, 0.8);
+color: var(--ps4-accent);
+padding: 4px 8px;
+border-radius: 8px;
+font-size: 10px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+border: 1px solid rgba(59,130,246,0.4);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+display: flex;
+align-items: center;
+gap: 4px;
+}
+.dublado-badge {
+background: rgba(37,99,235,0.9);
+color: #93c5fd;
+padding: 4px 8px;
+border-radius: 8px;
+font-size: 9px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+border: 1px solid rgba(59,130,246,0.4);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+}
+.legendado-badge {
+background: rgba(180,83,9,0.9);
+color: #fcd34d;
+padding: 4px 8px;
+border-radius: 8px;
+font-size: 9px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+border: 1px solid rgba(251,191,36,0.4);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+}
+.title-id-badge {
+background: rgba(0, 0, 0, 0.8);
+color: var(--ps4-gold);
+padding: 4px 8px;
+border-radius: 8px;
+font-size: 9px;
+font-weight: 700;
+font-family: 'Courier New', monospace;
+border: 1px solid rgba(251,191,36,0.4);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+max-width: 90px;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+.game-fav-btn {
+position: absolute;
+top: 8px;
+right: 8px;
+width: 30px;
+height: 30px;
+border-radius: 50%;
+background: rgba(0, 0, 0, 0.7);
+border: 1.5px solid rgba(255,255,255,0.2);
+color: white;
+font-size: 12px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 2;
+transition: all 0.2s ease;
+touch-action: manipulation;
+backdrop-filter: blur(4px);
+}
+.game-fav-btn:active {
+transform: scale(1.1);
+}
+.game-fav-btn.active {
+background: #ec4899;
+color: white;
+border-color: #ec4899;
+}
+.game-info {
+padding: 12px;
+flex-grow: 1;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+.game-title {
+font-size: 13px;
+font-weight: 700;
+line-height: 1.4;
+color: var(--ps4-white);
+margin: 0;
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+min-height: 36px;
+}
+.game-meta {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 11px;
+color: var(--ps4-gray);
+}
+.game-size {
+display: flex;
+align-items: center;
+gap: 4px;
+color: var(--ps4-accent);
+font-weight: 600;
+}
+.install-btn {
+width: 100%;
+padding: 10px;
+border-radius: 12px;
+background: var(--ps4-gradient);
+border: none;
+color: white;
+font-weight: 700;
+font-size: 12px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+transition: all 0.2s ease;
+touch-action: manipulation;
+font-family: inherit;
+}
+.install-btn:active {
+transform: translateY(-2px);
+box-shadow: 0 8px 20px rgba(37,99,246,0.4);
+}
+.pagination {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background: #0f172a;
+padding: 12px 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+border-top: 2px solid var(--ps4-gold);
+z-index: 80;
+padding-bottom: calc(12px + var(--safe-area-bottom));
+backdrop-filter: blur(12px);
+}
+.page-btn {
+padding: 12px 20px;
+border-radius: 14px;
+background: #1e293b;
+border: 1px solid var(--ps4-border);
+color: var(--ps4-white);
+font-weight: 700;
+font-size: 13px;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+min-width: 0;
+flex: 1;
+justify-content: center;
+touch-action: manipulation;
+transition: all 0.2s ease;
+}
+.page-btn:active {
+transform: scale(0.98);
+background: #2d3a4f;
+}
+.page-btn:disabled {
+opacity: 0.4;
+cursor: not-allowed;
+}
+.page-info {
+color: var(--ps4-gold);
+font-weight: 800;
+font-size: 14px;
+text-align: center;
+flex: 1;
+padding: 0 5px;
+}
+.game-modal,
+.direct-download-modal,
+.ps4-installer-modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: rgba(0, 0, 0, 0.98);
+z-index: 1000;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+padding-top: var(--safe-area-top);
+padding-bottom: var(--safe-area-bottom);
+}
+.modal-close {
+position: fixed;
+top: calc(20px + var(--safe-area-top));
+right: 20px;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: rgba(0, 0, 0, 0.8);
+border: 2px solid var(--ps4-gold);
+color: white;
+font-size: 20px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 1001;
+touch-action: manipulation;
+backdrop-filter: blur(8px);
+}
+.modal-close:active {
+transform: scale(0.95);
+}
+.modal-content-wrapper {
+position: relative;
+padding: 30px 20px;
+max-width: 500px;
+margin: 0 auto;
+}
+.loading-screen {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: #0f172a;
+display: none;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+gap: 30px;
+padding-top: var(--safe-area-top);
+padding-bottom: var(--safe-area-bottom);
+}
+.loading-logo {
+width: 120px;
+height: 120px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 0 10px 30px rgba(59,130,246,0.5);
+animation: pulse 2s infinite;
+}
+.loading-image {
+width: 100%;
+height: 100%;
+object-fit: contain;
+border-radius: 20px;
+}
+.loading-progress-container {
+width: 80%;
+max-width: 300px;
+background: #1e293b;
+border-radius: 30px;
+padding: 4px;
+margin-top: 20px;
+border: 1px solid var(--ps4-border);
+}
+.loading-progress-bar {
+height: 10px;
+background: var(--ps4-gradient);
+border-radius: 20px;
+width: 0%;
+transition: width 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+.loading-progress-bar::after {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+animation: shimmer 1.5s infinite;
+}
+.loading-percentage {
+margin-top: 8px;
+color: var(--ps4-accent);
+font-size: 14px;
+font-weight: bold;
+text-align: center;
+font-family: monospace;
+}
+@keyframes shimmer {
+0% { transform: translateX(-100%); }
+100% { transform: translateX(100%); }
+}
+@keyframes pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.9; transform: scale(1.05); }
+}
+@keyframes pulseRed {
+0%, 100% { opacity: 1; transform: scale(1); color: #ef4444; text-shadow: 0 0 10px rgba(239,68,68,0.5); }
+50% { opacity: 0.7; transform: scale(1.08); color: #f87171; text-shadow: 0 0 20px rgba(239,68,68,0.8); }
+}
+.toast {
+position: fixed;
+bottom: 90px;
+left: 20px;
+right: 20px;
+transform: translateY(100px);
+background: var(--ps4-gradient);
+color: white;
+padding: 14px 24px;
+border-radius: 40px;
+font-weight: 700;
+font-size: 14px;
+z-index: 3000;
+opacity: 0;
+transition: transform 0.3s, opacity 0.3s;
+text-align: center;
+backdrop-filter: blur(12px);
+box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+.toast.show {
+opacity: 1;
+transform: translateY(0);
+}
+.game-card {
+animation: fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 768px) {
+.games-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 20px; }
+.game-cover-container { height: 180px; }
+.brand-title { font-size: 18px; }
+.brand-subtitle { font-size: 10px; }
+}
+@media (min-width: 1024px) {
+.games-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.filters-grid { justify-content: center; }
+.subfilters-grid { justify-content: center; }
+.toast { left: 50%; right: auto; transform: translateX(-50%) translateY(100px); width: auto; max-width: 400px; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+}
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #1e293b; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: var(--ps4-gradient); border-radius: 10px; }
+.ps4-form-group { margin-bottom: 15px; }
+.ps4-form-label { display: block; color: var(--ps4-white); font-size: 13px; margin-bottom: 6px; font-weight: 600; }
+.ps4-form-input { width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--ps4-border); background: #1e293b; color: var(--ps4-white); font-size: 14px; }
+.ps4-status { margin-top: 10px; padding: 10px; border-radius: 8px; background: #1e293b; border: 1px solid var(--ps4-border); color: var(--ps4-gray); font-size: 12px; text-align: center; }
+.ps4-status.success { background: rgba(16,185,129,0.2); border-color: #10b981; color: #10b981; }
+.ps4-status.error { background: rgba(239,68,68,0.2); border-color: #ef4444; color: #ef4444; }
+.ps4-save-btn { width: 100%; padding: 12px; border-radius: 12px; background: var(--ps4-gradient); border: none; color: white; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.ps4-connected-badge { position: absolute; top: 8px; right: 55px; background: #10b981; color: white; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: flex; align-items: center; gap: 4px; animation: pulse 2s infinite; }
+.ps4-link-section { background: #1e293b; border-radius: 12px; padding: 15px; margin-top: 15px; border: 1px solid var(--ps4-border); }
+.ps4-link-textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--ps4-border); background: #0f172a; color: white; font-size: 13px; resize: none; min-height: 80px; margin-bottom: 10px; }
+.updates-section { background: rgba(16,185,129,0.15); border-radius: 12px; padding: 15px; margin-top: 15px; border: 1px solid rgba(16,185,129,0.3); }
+.updates-title { color: #10b981; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.update-item { background: #1e293b; border-radius: 8px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--ps4-border); }
+.update-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.update-item-name { font-size: 11px; font-weight: 600; color: var(--ps4-white); }
+.update-item-version { font-size: 10px; color: var(--ps4-gold); font-family: monospace; }
+.update-item-size { font-size: 9px; color: var(--ps4-gray); margin-bottom: 8px; }
+.update-download-btn { width: 100%; padding: 8px; border-radius: 6px; background: linear-gradient(135deg, #10b981, #34d399); border: none; color: white; font-weight: 600; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+#ab-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.98); color: #fff; z-index: 99999; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+#ab-overlay h1 { font-size: 1.8rem; color: #ef4444; margin-bottom: 1rem; }
+#ab-overlay p { font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; max-width: 400px; }
+#ab-overlay button { padding: 0.75rem 1.5rem; font-size: 1rem; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer; }
+#ab-thanks { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: #fff; padding: 1rem 1.5rem; border-radius: 8px; z-index: 9999; display: none; animation: fadeIn 1s ease forwards; }
+.download-helper-modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: rgba(0, 0, 0, 0.95);
+z-index: 1000;
+overflow-y: auto;
+padding-top: var(--safe-area-top);
+padding-bottom: var(--safe-area-bottom);
+}
+.helper-content {
+max-width: 500px;
+margin: 60px auto;
+background: #1e293b;
+border-radius: 20px;
+padding: 25px;
+border: 2px solid var(--ps4-border);
+}
+.helper-title {
+color: var(--ps4-gold);
+font-size: 18px;
+margin-bottom: 15px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.helper-steps {
+color: var(--ps4-gray);
+font-size: 13px;
+line-height: 1.8;
+margin-bottom: 20px;
+}
+.helper-steps ol {
+padding-left: 20px;
+}
+.helper-steps li {
+margin-bottom: 10px;
+}
+.helper-url-box {
+background: #0f172a;
+border: 1px solid var(--ps4-border);
+border-radius: 10px;
+padding: 12px;
+margin-bottom: 15px;
+}
+.helper-url-text {
+color: var(--ps4-accent);
+font-size: 11px;
+word-break: break-all;
+font-family: monospace;
+}
+.helper-btn {
+width: 100%;
+padding: 12px;
+border-radius: 12px;
+border: none;
+font-weight: 700;
+font-size: 14px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+margin-bottom: 10px;
+}
+.helper-btn-primary {
+background: var(--ps4-gradient);
+color: white;
+}
+.helper-btn-secondary {
+background: #10b981;
+color: white;
+}
+.helper-btn-copy {
+background: #6b46c1;
+color: white;
+}
+.access-overlay {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(circle at center, #0a0f1a 0%, #03060c 100%);
+z-index: 10001;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 12px;
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+animation: fadeInScale 0.4s ease-out;
+}
+.access-card {
+max-width: 500px;
+width: 100%;
+background: rgba(15, 23, 42, 0.96);
+border-radius: 28px;
+border: 2px solid rgba(59, 130, 246, 0.6);
+box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+overflow: hidden;
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+}
+.access-header {
+background: linear-gradient(135deg, #1e293b, #0f172a);
+padding: 16px 16px;
+text-align: center;
+border-bottom: 2px solid var(--ps4-gold);
+}
+.access-logo {
+width: 55px;
+height: 55px;
+margin: 0 auto 10px;
+background: var(--ps4-gradient);
+border-radius: 18px;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 6px 15px rgba(59,130,246,0.4);
+}
+.access-logo img {
+width: 65%;
+height: 65%;
+object-fit: contain;
+}
+.access-header h2 {
+font-size: 18px;
+font-weight: 800;
+background: linear-gradient(135deg, #fff, #3b82f6, #fbbf24);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+margin-bottom: 4px;
+}
+.access-header p {
+color: var(--ps4-gray);
+font-size: 11px;
+}
+.access-body {
+padding: 18px 16px;
+}
+.atencao-pulsante {
+font-size: 22px;
+font-weight: 900;
+color: #ef4444;
+text-transform: uppercase;
+letter-spacing: 3px;
+margin-bottom: 16px;
+animation: pulseRed 1s ease-in-out infinite;
+text-shadow: 0 0 15px rgba(239,68,68,0.6);
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+}
+.atencao-pulsante i {
+font-size: 26px;
+animation: pulseRed 1s ease-in-out infinite;
+}
+.alert-archive {
+background: rgba(251, 191, 36, 0.12);
+border-left: 4px solid var(--ps4-gold);
+border-radius: 16px;
+padding: 12px 14px;
+margin-bottom: 18px;
+display: flex;
+gap: 12px;
+align-items: flex-start;
+}
+.alert-archive i {
+font-size: 24px;
+color: var(--ps4-gold);
+}
+.alert-text h4 {
+color: var(--ps4-gold);
+font-size: 15px;
+margin-bottom: 6px;
+display: flex;
+align-items: center;
+gap: 6px;
+font-weight: 700;
+}
+.alert-text p {
+color: #e2e8f0;
+font-size: 12px;
+line-height: 1.4;
+margin-bottom: 4px;
+}
+.alert-text strong {
+color: white;
+background: rgba(59,130,246,0.4);
+padding: 2px 8px;
+border-radius: 16px;
+font-size: 10px;
+display: inline-block;
+margin-top: 4px;
+}
+.btn-archive {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+background: linear-gradient(135deg, #2c3e66, #1e2a44);
+border: 1.5px solid var(--ps4-border);
+border-radius: 50px;
+padding: 12px 16px;
+color: white;
+font-weight: 700;
+font-size: 13px;
+cursor: pointer;
+transition: all 0.2s ease;
+margin-bottom: 18px;
+text-decoration: none;
+text-align: center;
+width: 100%;
+}
+.btn-archive i {
+font-size: 16px;
+color: var(--ps4-gold);
+}
+.btn-archive:active {
+transform: scale(0.98);
+}
+.divider {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: 16px 0;
+color: var(--ps4-gray);
+font-size: 11px;
+font-weight: 600;
+}
+.divider::before, .divider::after {
+content: "";
+flex: 1;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(--ps4-accent), transparent);
+}
+.info-box {
+background: rgba(59,130,246,0.1);
+border-radius: 16px;
+padding: 12px 14px;
+margin-bottom: 18px;
+display: flex;
+gap: 12px;
+border: 1px solid rgba(59,130,246,0.2);
+}
+.info-box i {
+color: #10b981;
+font-size: 22px;
+}
+.info-box p {
+font-size: 11px;
+color: #cbd5e1;
+line-height: 1.4;
+}
+.access-btn {
+width: 100%;
+padding: 14px;
+border-radius: 50px;
+background: var(--ps4-gradient);
+border: none;
+color: white;
+font-weight: 700;
+font-size: 14px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+transition: all 0.2s ease;
+font-family: inherit;
+box-shadow: 0 6px 15px rgba(37,99,246,0.3);
+}
+.access-btn:active {
+transform: scale(0.97);
+}
+.access-footer {
+text-align: center;
+padding: 12px;
+background: rgba(0,0,0,0.3);
+font-size: 10px;
+color: #6b7a96;
+border-top: 1px solid rgba(59,130,246,0.15);
+}
+@keyframes fadeInScale {
+from { opacity: 0; transform: scale(0.95); }
+to { opacity: 1; transform: scale(1); }
+}
+
+/* Custom Confirm Modal Styles */
+.custom-confirm-overlay {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: rgba(0, 0, 0, 0.85);
+z-index: 10000;
+align-items: center;
+justify-content: center;
+padding: 20px;
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+}
+.custom-confirm-overlay.active {
+display: flex;
+animation: fadeInScale 0.3s ease-out;
+}
+.custom-confirm-box {
+background: linear-gradient(145deg, #1e293b, #0f172a);
+border-radius: 24px;
+border: 2px solid var(--ps4-border);
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+max-width: 400px;
+width: 100%;
+overflow: hidden;
+}
+.custom-confirm-header {
+background: var(--ps4-gradient);
+padding: 20px;
+text-align: center;
+}
+.custom-confirm-title {
+color: white;
+font-size: 18px;
+font-weight: 800;
+letter-spacing: 1px;
+text-transform: uppercase;
+}
+.custom-confirm-body {
+padding: 25px 20px;
+text-align: center;
+}
+.custom-confirm-message {
+color: var(--ps4-white);
+font-size: 15px;
+font-weight: 600;
+margin-bottom: 25px;
+line-height: 1.5;
+}
+.custom-confirm-buttons {
+display: flex;
+gap: 12px;
+}
+.custom-confirm-btn {
+flex: 1;
+padding: 14px 20px;
+border-radius: 14px;
+border: none;
+font-weight: 700;
+font-size: 14px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+transition: all 0.2s ease;
+font-family: inherit;
+}
+.custom-confirm-btn:active {
+transform: scale(0.97);
+}
+.custom-confirm-btn-cancel {
+background: #1e293b;
+color: var(--ps4-gray);
+border: 1px solid var(--ps4-border);
+}
+.custom-confirm-btn-confirm {
+background: var(--ps4-gradient);
+color: white;
+}
+.custom-confirm-btn-danger {
+background: linear-gradient(135deg, #dc2626, #ef4444);
+color: white;
+}
+
+/* Hidden field style */
+.hidden-field {
+display: none !important;
+}
+</style>
+<div id='ab-overlay'>
+<h1>⚠️ Aviso Importante ⚠️</h1>
+<p>🚫 Detectamos que você está utilizando um bloqueador de anúncios.<br/><br/>Por favor, desative-o para continuar navegando neste site.</p>
+<button id='ab-reload'>🔄 Recarregar Página</button>
+</div>
+<div id='ab-thanks'>🎉 Obrigado por desativar o bloqueador! 😊</div>
+
+<!-- Custom Confirm Modal -->
+<div class="custom-confirm-overlay" id="customConfirmOverlay">
+<div class="custom-confirm-box">
+<div class="custom-confirm-header">
+<div class="custom-confirm-title">
+<i class="fab fa-playstation"></i> MJ PS4 STORE
+</div>
+</div>
+<div class="custom-confirm-body">
+<p class="custom-confirm-message" id="customConfirmMessage">Mensagem aqui</p>
+<div class="custom-confirm-buttons">
+<button class="custom-confirm-btn custom-confirm-btn-cancel" id="customConfirmCancel">
+<i class="fas fa-times"></i> Cancelar
+</button>
+<button class="custom-confirm-btn custom-confirm-btn-confirm" id="customConfirmOk">
+<i class="fas fa-check"></i> Confirmar
+</button>
+</div>
+</div>
+</div>
+</div>
+</head>
+<body>
+<div class="access-overlay" id="accessOverlay">
+<div class="access-card">
+<div class="access-header">
+<div class="access-logo">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0aiLMQGLGlPMyrySay47XKxabdPxQD4rXT1KxAimxPTrjHFPvrhOYa5kXdpsuCUJG54X5QC_9oCsdkV0EvZOLg4AmQhZFksL7CuVP478EOytrTWwLiHxvzmunmm_tyiFVjXkWR7prFYg8EF5T-W3wT2kj9KT-GOPgvCbtDQ7RIrDbAT0UCSDZo2d0WT4/s500/a9b3cf6c-87e7-4904-a27f-3e98d3a06127%20(1)_015952.png" alt="MJ PS4">
+</div>
+<h2>MJ PS4 STORE</h2>
+<p>O maior catálogo de jogos PS4 e PS2</p>
+</div>
+<div class="access-body">
+<div class="atencao-pulsante">
+<i class="fas fa-exclamation-triangle"></i>
+ATENÇÃO
+<i class="fas fa-exclamation-triangle"></i>
+</div>
+<div class="alert-archive">
+<i class="fas fa-archive"></i>
+<div class="alert-text">
+<h4><i class="fas fa-id-card"></i> Conta Archive.org Obrigatória!</h4>
+<p>Para ter acesso a <strong>TODOS os downloads</strong>, você precisa criar uma conta gratuita no <strong style="color:#fbbf24;">Internet Archive</strong>.</p>
+<p>✅ 100% gratuito • Rápido • Seguro</p>
+<p>⚠️ATENÇÃO⚠️</p>
+<p>mantenha-se logado no archive, para os downloads funcionar</p>
+<strong>🔐 Sem a conta os downloads falham!</strong>
+</div>
+</div>
+<a href="https://archive.org/account/signup" target="_blank" rel="noopener noreferrer" class="btn-archive">
+<i class="fas fa-user-plus"></i> CRIAR CONTA NO ARCHIVE.ORG
+<i class="fas fa-external-link-alt"></i>
+</a>
+<div class="divider">
+<span>✦ JÁ TENHO MINHA CONTA ✦</span>
+</div>
+<div class="info-box">
+<i class="fas fa-check-circle"></i>
+<p>Após criar sua conta gratuita, clique abaixo para acessar a loja e baixar todos os jogos PS4 e PS2!</p>
+</div>
+<button class="access-btn" id="confirmAccessBtn">
+<i class="fab fa-playstation"></i> ENTRAR NA LOJA
+</button>
+</div>
+<div class="access-footer">
+<i class="fas fa-shield-alt"></i> Conta Archive.org gratuita e obrigatória para downloads
+</div>
+</div>
+</div>
+<div class="loading-screen" id="loadingScreen">
+<div class="loading-logo">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0aiLMQGLGlPMyrySay47XKxabdPxQD4rXT1KxAimxPTrjHFPvrhOYa5kXdpsuCUJG54X5QC_9oCsdkV0EvZOLg4AmQhZFksL7CuVP478EOytrTWwLiHxvzmunmm_tyiFVjXkWR7prFYg8EF5T-W3wT2kj9KT-GOPgvCbtDQ7RIrDbAT0UCSDZo2d0WT4/s500/a9b3cf6c-87e7-4904-a27f-3e98d3a06127%20(1)_015952.png" alt="MJ PS4 STORE" class="loading-image">
+</div>
+<div class="loading-progress-container">
+<div class="loading-progress-bar" id="loadingProgressBar"></div>
+</div>
+<div class="loading-percentage" id="loadingPercentage">0%</div>
+</div>
+<header>
+<div class="ps4-brand">
+<div class="ps4-logo-icon">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0aiLMQGLGlPMyrySay47XKxabdPxQD4rXT1KxAimxPTrjHFPvrhOYa5kXdpsuCUJG54X5QC_9oCsdkV0EvZOLg4AmQhZFksL7CuVP478EOytrTWwLiHxvzmunmm_tyiFVjXkWR7prFYg8EF5T-W3wT2kj9KT-GOPgvCbtDQ7RIrDbAT0UCSDZo2d0WT4/s500/a9b3cf6c-87e7-4904-a27f-3e98d3a06127%20(1)_015952.png" alt="Logo">
+</div>
+<div class="brand-text">
+<div class="brand-title">MJ PS4 STORE</div>
+<div class="brand-subtitle">Mtgames380_Oficial</div>
+</div>
+<div id="ps4ConnectedBadge" class="ps4-connected-badge" style="display: none;">
+<i class="fas fa-playstation"></i> PS4
+</div>
+</div>
+<div class="header-controls">
+<button class="control-btn" onclick="abrirHistorico()" title="Histórico"><i class="fas fa-history"></i></button>
+<button class="control-btn" onclick="abrirDownloadDireto()" title="Download Direto"><i class="fas fa-download"></i></button>
+<button class="control-btn" onclick="abrirInstaladorPS4()" title="Instalador PS4"><i class="fab fa-playstation"></i></button>
+<button class="control-btn" onclick="abrirInfo()" title="Informações"><i class="fas fa-info-circle"></i></button>
+</div>
+</header>
+
+<div class="tabs-container">
+<button class="tab-btn active" onclick="mudarAba('ps4')">
+<i class="fab fa-playstation"></i> PS4
+</button>
+<button class="tab-btn" onclick="mudarAba('ps2')">
+<i class="fas fa-gamepad"></i> PS2
+</button>
+</div>
+
+<div id="tab-ps4" class="tab-content active">
+<div class="search-container">
+<div class="search-wrapper">
+<div class="search-icon"><i class="fas fa-search"></i></div>
+<input type="text" id="search" placeholder="Digite o nome do jogo PS4 aqui" autocomplete="off">
+</div>
+</div>
+<div class="filters-container">
+<div class="filters-grid">
+<button class="filter-btn active" onclick="mudarFiltro('todos', this)"><i class="fas fa-gamepad"></i> Todos</button>
+<button class="filter-btn" onclick="mudarFiltro('fav', this)"><i class="fas fa-heart"></i> Favoritos</button>
+<button class="filter-btn" onclick="mudarFiltro('USA', this)"><i class="fas fa-flag-usa"></i> USA</button>
+<button class="filter-btn" onclick="mudarFiltro('EUR', this)"><i class="fas fa-flag-eu"></i> EUR</button>
+<button class="filter-btn" onclick="mudarFiltro('PTBR', this)"><i class="fas fa-flag"></i> PTBR</button>
+</div>
+</div>
+<div class="ptbr-subfilters" id="ptbrSubfilters">
+<div class="subfilters-grid">
+<button class="subfilter-btn active" onclick="mudarSubFiltro('todosPTBR', this)"><i class="fas fa-list"></i> Todos PTBR</button>
+<button class="subfilter-btn dublado" onclick="mudarSubFiltro('dublados', this)"><i class="fas fa-microphone-alt"></i> Dublados</button>
+<button class="subfilter-btn legendado" onclick="mudarSubFiltro('legendados', this)"><i class="fas fa-closed-captioning"></i> Legendados</button>
+</div>
+</div>
+<div class="games-grid" id="gamesGrid"></div>
+<div class="pagination" id="pagination" style="display: none;">
+<button class="page-btn" onclick="mudarPagina(-1)" id="prevBtn"><i class="fas fa-chevron-left"></i> Anterior</button>
+<div class="page-info" id="pageInfo">Página 1 de 1</div>
+<button class="page-btn" onclick="mudarPagina(1)" id="nextBtn">Próxima <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+
+<div id="tab-ps2" class="tab-content">
+<div class="search-container">
+<div class="search-wrapper">
+<div class="search-icon"><i class="fas fa-search"></i></div>
+<input type="text" id="search-ps2" placeholder="Digite o nome do jogo PS2 aqui" autocomplete="off">
+</div>
+</div>
+<div class="filters-container">
+<div class="filters-grid">
+<button class="filter-btn active" onclick="mudarFiltroPS2('todos', this)"><i class="fas fa-gamepad"></i> Todos</button>
+<button class="filter-btn" onclick="mudarFiltroPS2('fav', this)"><i class="fas fa-heart"></i> Favoritos</button>
+<button class="filter-btn" onclick="mudarFiltroPS2('USA', this)"><i class="fas fa-flag-usa"></i> USA</button>
+<button class="filter-btn" onclick="mudarFiltroPS2('EUR', this)"><i class="fas fa-flag-eu"></i> EUR</button>
+<button class="filter-btn" onclick="mudarFiltroPS2('PTBR', this)"><i class="fas fa-flag"></i> PTBR</button>
+</div>
+</div>
+<div class="games-grid" id="gamesGrid-ps2"></div>
+<div class="pagination" id="pagination-ps2" style="display: none;">
+<button class="page-btn" onclick="mudarPaginaPS2(-1)" id="prevBtn-ps2"><i class="fas fa-chevron-left"></i> Anterior</button>
+<div class="page-info" id="pageInfo-ps2">Página 1 de 1</div>
+<button class="page-btn" onclick="mudarPaginaPS2(1)" id="nextBtn-ps2">Próxima <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+
+<div class="game-modal" id="gameModal">
+<button class="modal-close" onclick="fecharModal()"><i class="fas fa-times"></i></button>
+<div class="modal-content-wrapper" id="modalContent"></div>
+</div>
+<div class="ps4-installer-modal" id="ps4InstallerModal">
+<button class="modal-close" onclick="fecharInstaladorPS4()"><i class="fas fa-times"></i></button>
+<div class="modal-content-wrapper">
+<h2 style="color: white; margin-bottom: 20px; text-align: center; font-size: 18px;"><i class="fab fa-playstation"></i> PS4 Remote Package Installer</h2>
+<div style="background: #1e293b; border-radius: 12px; padding: 15px; margin-bottom: 15px;">
+<p style="color: var(--ps4-gray); font-size: 13px; margin-bottom: 15px;">Configure o IP do seu PS4 para enviar jogos diretamente para o console.<br><br><strong style="color: var(--ps4-accent);">Pré-requisitos:</strong><br>1. PS4 com Jailbreak (GoldHEN 2.2.4b+)<br>2. App "MJ PS4 STORE" instalado e aberto<br>3. PS4 e dispositivo na mesma rede<br>
+<div class="ps4-form-group">
+<label class="ps4-form-label">IP do PS4</label>
+<input type="text" class="ps4-form-input" id="ps4Ip" placeholder="192.168.1.6" value="">
+</div>
+<!-- Campo de porta oculto -->
+<div class="ps4-form-group hidden-field">
+<label class="ps4-form-label">Porta</label>
+<input type="text" class="ps4-form-input" id="ps4Port" value="12801">
+</div>
+<div id="ps4Status" class="ps4-status" style="display: none;"></div>
+<button class="ps4-save-btn" onclick="testarConexaoPS4()"><i class="fas fa-plug"></i> TESTAR CONEXÃO</button>
+<button class="ps4-save-btn" onclick="salvarConfigPS4()" style="margin-top: 8px; background: var(--ps4-gold);"><i class="fas fa-save"></i> SALVAR CONFIGURAÇÃO</button>
+</div>
+<div class="ps4-link-section">
+<h3 style="color: var(--ps4-white); font-size: 15px; margin-bottom: 10px;"><i class="fas fa-link"></i> Enviar Link Manual</h3>
+<textarea class="ps4-link-textarea" id="ps4ManualLink" placeholder="https://exemplo.com/jogo.pkg"></textarea>
+<button class="install-btn" onclick="enviarLinkManualPS4()" style="background: var(--ps4-gold); color: #000;"><i class="fab fa-playstation"></i> ENVIAR PARA PS4</button>
+</div>
+<div style="background: #1e293b; border-radius: 12px; padding: 15px; border: 1px solid rgba(16,185,129,0.3); margin-top: 15px;">
+<h3 style="color: #10b981; font-size: 14px; margin-bottom: 10px;"><i class="fas fa-info-circle"></i> Status Atual</h3>
+<div style="color: var(--ps4-gray); font-size: 12px;">
+<div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>IP Configurado:</span><span id="currentIp" style="color: var(--ps4-accent);">Não configurado</span></div>
+<div style="display: flex; justify-content: space-between;"><span>Porta:</span><span id="currentPort" style="color: var(--ps4-gold);"><i class="fas fa-lock"></i> Oculta (12801)</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="direct-download-modal" id="directDownloadModal">
+<button class="modal-close" onclick="fecharDownloadDireto()"><i class="fas fa-times"></i></button>
+<div class="modal-content-wrapper">
+<h2 style="color: white; margin-bottom: 20px; text-align: center; font-size: 18px;"><i class="fas fa-download"></i> Download Direto</h2>
+<div style="background: #1e293b; border-radius: 12px; padding: 15px;">
+<textarea id="downloadUrl" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--ps4-border); background: #0f172a; color: white; font-size: 13px; resize: none; min-height: 70px;" placeholder="https://exemplo.com/arquivo.pkg"></textarea>
+<button class="install-btn" onclick="iniciarDownloadDireto()" style="margin-top: 10px;"><i class="fas fa-download"></i> INICIAR DOWNLOAD</button>
+</div>
+</div>
+</div>
+<div class="direct-download-modal" id="infoModal">
+<button class="modal-close" onclick="fecharInfo()"><i class="fas fa-times"></i></button>
+<div class="modal-content-wrapper">
+<h2 style="color: white; margin-bottom: 20px; text-align: center; font-size: 18px;"><i class="fas fa-info-circle"></i> Sobre a Loja</h2>
+<div style="background: #1e293b; border-radius: 12px; padding: 15px; margin-bottom: 15px;">
+<p style="color: var(--ps4-gray); line-height: 1.5; font-size: 13px;"><strong style="color: var(--ps4-accent); font-size: 14px;">MJ PS4 STORE</strong><br><br><strong>Desenvolvido por:</strong> Mtgames380_Oficial<br><br><strong style="color: var(--ps4-accent);">Recursos:</strong><br>• Catálogo completo de jogos PS4 e PS2<br>• Downloads diretos sem abrir nova aba<br>• Instalador Remoto para PS4<br>• Sistema de favoritos<br>• Busca precisa por nome do jogo<br>• PTBR: Dublados e Legendados organizados<br>• Interface responsiva</p>
+</div>
+<button class="install-btn" onclick="fecharInfo()" style="background: var(--ps4-gold); color: #000;"><i class="fas fa-check"></i> ENTENDI</button>
+</div>
+</div>
+<div class="download-helper-modal" id="downloadHelperModal">
+<button class="modal-close" onclick="fecharDownloadHelper()"><i class="fas fa-times"></i></button>
+<div class="helper-content">
+<h2 class="helper-title"><i class="fas fa-exclamation-triangle"></i> Erro 401 - Como Resolver</h2>
+<div class="helper-steps">
+<p style="color: #ef4444; margin-bottom: 15px;">⚠️ O Archive.org bloqueia downloads diretos em alguns navegadores. Siga estas instruções:</p>
+<ol>
+<li><strong>Copie o link</strong> do download abaixo</li>
+<li><strong>Cole no navegador</strong> (Chrome, Safari, etc.)</li>
+<li><strong>O download iniciará</strong> automaticamente</li>
+<li><strong>Ou use um gerenciador</strong> como ADM (Android) ou JDownloader (PC)</li>
+</ol>
+</div>
+<div class="helper-url-box">
+<p style="color: var(--ps4-gray); font-size: 11px; margin-bottom: 5px;">📋 Link para copiar:</p>
+<div class="helper-url-text" id="helperUrlText">https://...</div>
+</div>
+<button class="helper-btn helper-btn-copy" onclick="copiarLinkDownload()">
+<i class="fas fa-copy"></i> COPIAR LINK
+</button>
+<button class="helper-btn helper-btn-primary" onclick="tentarNovamenteDownload()">
+<i class="fas fa-redo"></i> TENTAR NOVAMENTE
+</button>
+<button class="helper-btn helper-btn-secondary" onclick="fecharDownloadHelper()">
+<i class="fas fa-check"></i> ENTENDI
+</button>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const accessOverlay = document.getElementById('accessOverlay');
+const loadingScreen = document.getElementById('loadingScreen');
+if (accessOverlay) {
+accessOverlay.style.display = 'flex';
+}
+
+// Custom Confirm Modal Variables
+let customConfirmCallback = null;
+const customConfirmOverlay = document.getElementById('customConfirmOverlay');
+const customConfirmMessage = document.getElementById('customConfirmMessage');
+const customConfirmOk = document.getElementById('customConfirmOk');
+const customConfirmCancel = document.getElementById('customConfirmCancel');
+
+// Custom Confirm Function - Substitui o confirm() nativo
+function customConfirm(mensagem, callback, tipo = 'confirm') {
+customConfirmMessage.textContent = mensagem;
+customConfirmCallback = callback;
+
+// Configura o botão OK baseado no tipo
+customConfirmOk.className = 'custom-confirm-btn custom-confirm-btn-confirm';
+customConfirmOk.innerHTML = '<i class="fas fa-check"></i> Confirmar';
+
+if (tipo === 'danger') {
+customConfirmOk.className = 'custom-confirm-btn custom-confirm-btn-danger';
+customConfirmOk.innerHTML = '<i class="fas fa-trash"></i> Sim, Limpar';
+}
+
+customConfirmOverlay.classList.add('active');
+}
+
+// Event Listeners para o Custom Confirm
+customConfirmOk.addEventListener('click', () => {
+customConfirmOverlay.classList.remove('active');
+if (customConfirmCallback) customConfirmCallback(true);
+customConfirmCallback = null;
+});
+
+customConfirmCancel.addEventListener('click', () => {
+customConfirmOverlay.classList.remove('active');
+if (customConfirmCallback) customConfirmCallback(false);
+customConfirmCallback = null;
+});
+
+// Fecha ao clicar fora
+customConfirmOverlay.addEventListener('click', (e) => {
+if (e.target === customConfirmOverlay) {
+customConfirmOverlay.classList.remove('active');
+if (customConfirmCallback) customConfirmCallback(false);
+customConfirmCallback = null;
+}
+});
+
+const JSON_BASE = 'https://ia600505.us.archive.org/30/items/games.json_202601/GTA%20V%20BASE.json';
+const JSON_UPDATES = 'https://ia800505.us.archive.org/30/items/games.json_202601/UPDATES%20GTA%20V.json';
+const JSON_GERAL = 'https://ia601701.us.archive.org/35/items/mtgames380/GAMES.json';
+const JSON_DUBLADOS = 'https://ia600505.us.archive.org/30/items/games.json_202601/GAMES_DUBLADOS_PTBR.json';
+const JSON_LEGENDADOS = 'https://ia600505.us.archive.org/30/items/games.json_202601/GAMES_LEGENDADOS_PTBR.json';
+const JSON_MOD_MENU_GTAV = 'https://ia601701.us.archive.org/35/items/mtgames380/MOD-MENU-GTAV-PS4-V1.56.json';
+const MOD_MENU_RDR2 = {
+url: 'https://archive.org/download/mtgames380/Mod-Menu-Red%20Dead-Mtg380.pkg',
+nome: 'Mod Menu Red Dead Redemption 2',
+versao: '1.00',
+tamanho: '? MB',
+capa: 'https://archive.org/download/mtgames380/Mod-Menu-Red%20Dead-Mtg380.pkg-thumb.jpg',
+title_id: 'CUSA03041'
+};
+
+// URL PS2 - ARQUIVO JSON DIRETO DO ARCHIVE.ORG
+const JSON_PS2 = 'https://raw.githubusercontent.com/Mtgames38oficial/Jogos-ps2-pkg/refs/heads/main/jogos%20ps2%20pkg%20ps4.json';
+
+let todosJogos = [];
+let todasUpdates = [];
+let todosJogosGeral = [];
+let jogosDublados = [];
+let jogosLegendados = [];
+let modMenuGTAV = [];
+let jogosFiltrados = [];
+let filtroAtual = 'todos';
+let subFiltroAtual = 'todosPTBR';
+let currentPage = 1;
+const jogosPorPagina = 20;
+let favoritos = JSON.parse(localStorage.getItem('ps4_favorites')) || [];
+let historicoDownloads = JSON.parse(localStorage.getItem('download_history')) || [];
+let jogoAtual = null;
+let updatesDoJogoAtual = [];
+let ps4Config = { ip: '', port: '12801' };
+let downloadUrlAtual = '';
+
+// Variáveis para envio pendente
+let pendingPkgUrl = null;
+let pendingNomeJogo = null;
+
+let todosJogosPS2 = [];
+let jogosFiltradosPS2 = [];
+let filtroAtualPS2 = 'todos';
+let currentPagePS2 = 1;
+let favoritosPS2 = JSON.parse(localStorage.getItem('ps2_favorites')) || [];
+let ps2Carregado = false;
+
+const ABREVIACOES = {
+'gta': 'grand theft auto',
+'cod': 'call of duty',
+'nfs': 'need for speed',
+'gow': 'god of war',
+'tlou': 'the last of us',
+'uc': 'uncharted',
+'gt': 'gran turismo',
+'rdr': 'red dead redemption',
+'rdr2': 'red dead redemption 2',
+'ac': 'assassin\'s creed',
+'fc': 'far cry',
+'bf': 'battlefield',
+'re': 'resident evil',
+'mk': 'mortal kombat',
+'sf': 'street fighter',
+'dbz': 'dragon ball',
+'sw': 'star wars',
+'fifa': 'fifa',
+'pes': 'efootball'
+};
+
+function converterParaHttp(url) {
+if (!url) return url;
+return url.replace(/^https:\/\//i, 'http://');
+}
+
+function showToast(mensagem) {
+const toast = document.getElementById('toast');
+toast.textContent = mensagem;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function formatarTamanho(bytes) {
+if (!bytes || bytes === 0) return '? GB';
+return (bytes / 1073741824).toFixed(1) + ' GB';
+}
+
+function atualizarProgressoManual(percent) {
+const progressBar = document.getElementById('loadingProgressBar');
+const percentage = document.getElementById('loadingPercentage');
+if (progressBar) progressBar.style.width = percent + '%';
+if (percentage) percentage.textContent = percent.toFixed(0) + '%';
+}
+
+function iniciarDownload(url, nomeArquivo) {
+if (!url) { showToast('❌ URL não disponível'); return; }
+downloadUrlAtual = url;
+historicoDownloads.unshift({ nome: nomeArquivo, data: new Date().toLocaleString(), url: url, tipo: 'download' });
+if (historicoDownloads.length > 50) historicoDownloads = historicoDownloads.slice(0, 50);
+localStorage.setItem('download_history', JSON.stringify(historicoDownloads));
+showToast(`⬇️ Preparando download: ${nomeArquivo}`);
+setTimeout(() => { window.location.href = url; }, 500);
+}
+
+function verificarCorrespondencia(jogo, termoBusca) {
+if (!termoBusca) return true;
+const nomeJogo = jogo.nome.toLowerCase();
+const termoOriginal = termoBusca.toLowerCase().trim();
+const nomeJogoLimpo = nomeJogo.replace(/[™®©:\[\]]/g, '').trim();
+const nomeJogoSemPTBR = nomeJogoLimpo.replace(/\b(dublado|legendado|pt-br|dub\.leg)\b/gi, '').trim();
+if (nomeJogo.includes(termoOriginal) || nomeJogoLimpo.includes(termoOriginal) || nomeJogoSemPTBR.includes(termoOriginal)) return true;
+if (ABREVIACOES[termoOriginal]) {
+const nomeExpandido = ABREVIACOES[termoOriginal];
+if (nomeJogo.includes(nomeExpandido) || nomeJogoLimpo.includes(nomeExpandido) || nomeJogoSemPTBR.includes(nomeExpandido)) return true;
+}
+const palavras = termoOriginal.split(' ');
+if (palavras.length > 1) {
+let palavrasEncontradas = 0;
+for (const palavra of palavras) {
+if (palavra.length < 2) continue;
+if (nomeJogo.includes(palavra) || nomeJogoLimpo.includes(palavra) || nomeJogoSemPTBR.includes(palavra)) palavrasEncontradas++;
+else if (ABREVIACOES[palavra]) {
+const palavraExpandida = ABREVIACOES[palavra];
+if (nomeJogo.includes(palavraExpandida) || nomeJogoLimpo.includes(palavraExpandida) || nomeJogoSemPTBR.includes(palavraExpandida)) palavrasEncontradas++;
+}
+}
+if (palavrasEncontradas >= Math.ceil(palavras.length * 0.7)) return true;
+}
+return false;
+}
+
+async function carregarJogos() {
+try {
+atualizarProgressoManual(5);
+let baseJogos = [];
+
+// Carrega jogos BASE (GTA V)
+try {
+atualizarProgressoManual(10);
+const responseBase = await fetch(JSON_BASE + '?t=' + Date.now());
+const dataBase = await responseBase.json();
+if (dataBase.DATA) {
+for (const [url, jogo] of Object.entries(dataBase.DATA)) {
+baseJogos.push({
+nome: jogo.name || 'Grand Theft Auto V',
+capa: jogo.cover_url || '',
+regiao: jogo.region || 'ALL',
+tamanho: formatarTamanho(jogo.size || 0),
+title_id: jogo.title_id || 'N/A',
+versao: jogo.version || '1.00',
+fw_min: jogo.min_fw || '?',
+isPTBR: false,
+tipoPTBR: '',
+isDublado: false,
+isLegendado: false,
+url: url,
+tipo: 'base'
+});
+}
+}
+} catch (error) { console.error('Erro base:', error); }
+
+// Carrega UPDATES
+try {
+atualizarProgressoManual(20);
+const responseUpdates = await fetch(JSON_UPDATES + '?t=' + Date.now());
+const dataUpdates = await responseUpdates.json();
+if (dataUpdates.DATA) {
+for (const [url, jogo] of Object.entries(dataUpdates.DATA)) {
+todasUpdates.push({
+nome: jogo.name || 'Grand Theft Auto V - Update',
+capa: jogo.cover_url || '',
+regiao: jogo.region || 'ALL',
+tamanho: formatarTamanho(jogo.size || 0),
+title_id: jogo.title_id || 'N/A',
+versao: jogo.version || '1.00',
+fw_min: jogo.min_fw || '?',
+isPTBR: false,
+tipoPTBR: '',
+isDublado: false,
+isLegendado: false,
+url: url,
+tipo: 'update'
+});
+}
+}
+} catch (error) { console.error('Erro updates:', error); }
+
+// Carrega DUBLADOS
+try {
+atualizarProgressoManual(30);
+const responseDublados = await fetch(JSON_DUBLADOS + '?t=' + Date.now());
+const dataDublados = await responseDublados.json();
+if (dataDublados.DATA) {
+for (const [url, jogo] of Object.entries(dataDublados.DATA)) {
+jogosDublados.push({
+nome: jogo.name || 'Jogo Dublado PT-BR',
+capa: jogo.cover_url || '',
+regiao: jogo.region || 'ALL',
+tamanho: formatarTamanho(jogo.size || 0),
+title_id: jogo.title_id || 'N/A',
+versao: jogo.version || '1.00',
+fw_min: jogo.min_fw || '?',
+isPTBR: true,
+tipoPTBR: 'dublado',
+isDublado: true,
+isLegendado: false,
+url: url,
+tipo: 'dublado'
+});
+}
+}
+} catch (error) { console.error('Erro dublados:', error); }
+
+// Carrega LEGENDADOS
+try {
+atualizarProgressoManual(40);
+const responseLegendados = await fetch(JSON_LEGENDADOS + '?t=' + Date.now());
+const dataLegendados = await responseLegendados.json();
+if (dataLegendados.DATA) {
+for (const [url, jogo] of Object.entries(dataLegendados.DATA)) {
+jogosLegendados.push({
+nome: jogo.name || 'Jogo Legendado PT-BR',
+capa: jogo.cover_url || '',
+regiao: jogo.region || 'ALL',
+tamanho: formatarTamanho(jogo.size || 0),
+title_id: jogo.title_id || 'N/A',
+versao: jogo.version || '1.00',
+fw_min: jogo.min_fw || '?',
+isPTBR: true,
+tipoPTBR: 'legendado',
+isDublado: false,
+isLegendado: true,
+url: url,
+tipo: 'legendado'
+});
+}
+}
+} catch (error) { console.error('Erro legendados:', error); }
+
+// Carrega MOD MENU GTA V
+try {
+atualizarProgressoManual(50);
+const responseModMenu = await fetch(JSON_MOD_MENU_GTAV + '?t=' + Date.now());
+const dataModMenu = await responseModMenu.json();
+if (dataModMenu.DATA) {
+for (const [url, jogo] of Object.entries(dataModMenu.DATA)) {
+modMenuGTAV.push({
+nome: jogo.name || 'Mod Menu GTA V',
+capa: jogo.cover_url || '',
+regiao: jogo.region || 'ALL',
+tamanho: formatarTamanho(jogo.size || 0),
+title_id: jogo.title_id || 'CUSA00411',
+versao: jogo.version || '1.56',
+fw_min: jogo.min_fw || '?',
+isPTBR: false,
+tipoPTBR: '',
+isDublado: false,
+isLegendado: false,
+url: url,
+tipo: 'modmenu'
+});
+}
+}
+} catch (error) { console.error('Erro mod menu:', error); }
+
+// Carrega GERAL
+try {
+atualizarProgressoManual(60);
+const responseGeral = await fetch(JSON_GERAL + '?t=' + Date.now());
+const dataGeral = await responseGeral.json();
+const jogosPTBRMap = new Map();
+jogosDublados.forEach(jogo => { if (jogo.title_id && jogo.title_id !== 'N/A') jogosPTBRMap.set(jogo.title_id + '|' + jogo.nome, 'dublado'); });
+jogosLegendados.forEach(jogo => { if (jogo.title_id && jogo.title_id !== 'N/A') { const key = jogo.title_id + '|' + jogo.nome; if (!jogosPTBRMap.has(key)) jogosPTBRMap.set(key, 'legendado'); } });
+if (dataGeral.DATA) {
+for (const [url, jogo] of Object.entries(dataGeral.DATA)) {
+const jogoKey = (jogo.title_id || 'N/A') + '|' + (jogo.name || 'Jogo PS4');
+const tipoPTBR = jogosPTBRMap.get(jogoKey);
+if (!tipoPTBR) {
+todosJogosGeral.push({
+nome: jogo.name || 'Jogo PS4',
+capa: jogo.cover_url || '',
+regiao: jogo.region || 'ALL',
+tamanho: formatarTamanho(jogo.size || 0),
+title_id: jogo.title_id || 'N/A',
+versao: jogo.version || '1.00',
+fw_min: jogo.min_fw || '?',
+isPTBR: false,
+tipoPTBR: '',
+isDublado: false,
+isLegendado: false,
+url: url,
+tipo: 'geral'
+});
+}
+}
+}
+} catch (error) { console.error('Erro geral:', error); }
+
+todosJogos = [...baseJogos, ...todosJogosGeral, ...jogosDublados, ...jogosLegendados];
+atualizarProgressoManual(90);
+todosJogos.sort((a, b) => a.nome.localeCompare(b.nome));
+jogosFiltrados = [...todosJogos];
+renderizarJogos();
+localStorage.setItem('jogos_cache', JSON.stringify(todosJogos));
+atualizarProgressoManual(100);
+setTimeout(() => {
+loadingScreen.style.display = 'none';
+showToast(`🎮 ${todosJogos.length} jogos PS4 carregados!`);
+}, 500);
+} catch (error) {
+console.error('Erro ao carregar jogos:', error);
+mostrarErro('Erro ao carregar catálogo.');
+}
+}
+
+// FUNÇÃO PARA CARREGAR JOGOS PS2 - CORRIGIDA
+async function carregarJogosPS2() {
+if (ps2Carregado) return; // Evita recarregar
+
+try {
+loadingScreen.style.display = 'flex';
+atualizarProgressoManual(10);
+
+const response = await fetch(JSON_PS2 + '?t=' + Date.now());
+if (!response.ok) throw new Error('Falha ao carregar JSON PS2');
+
+const data = await response.json();
+console.log('Dados PS2 recebidos:', data);
+
+let listaJogos = [];
+
+// Tenta diferentes estruturas de JSON
+if (Array.isArray(data)) {
+listaJogos = data;
+} else if (data && typeof data === 'object') {
+if (data.DATA && typeof data.DATA === 'object') {
+listaJogos = Object.values(data.DATA);
+} else if (data.games && Array.isArray(data.games)) {
+listaJogos = data.games;
+} else if (data.items && Array.isArray(data.items)) {
+listaJogos = data.items;
+} else {
+listaJogos = Object.values(data);
+}
+}
+
+console.log('Jogos encontrados:', listaJogos.length);
+
+// Processa cada jogo
+todosJogosPS2 = listaJogos.map((jogo, index) => {
+// Extrai URL de múltiplos campos possíveis
+let url = '';
+const camposUrl = ['url', 'link', 'download', 'download_url', 'file_url', 'pkg_url', 'href', 'file', 'path'];
+for (const campo of camposUrl) {
+if (jogo[campo] && typeof jogo[campo] === 'string' && jogo[campo].startsWith('http')) {
+url = jogo[campo];
+break;
+}
+}
+
+// Se não encontrou URL, tenta construir do nome do arquivo
+if (!url && (jogo.name || jogo.nome)) {
+const nomeArquivo = (jogo.name || jogo.nome).replace(/[^a-zA-Z0-9._-]/g, '_');
+url = `https://archive.org/download/games_20260131/${encodeURIComponent(nomeArquivo)}.pkg`;
+}
+
+return {
+nome: jogo.name || jogo.nome || jogo.title || `Jogo PS2 ${index + 1}`,
+capa: jogo.cover_url || jogo.capa || jogo.cover || jogo.image || jogo.thumb || '',
+regiao: jogo.region || jogo.regiao || 'ALL',
+tamanho: formatarTamanho(jogo.size || jogo.tamanho || 0),
+title_id: jogo.title_id || jogo.id || jogo.titulo_id || `PS2-${index}`,
+versao: jogo.version || '1.00',
+fw_min: jogo.min_fw || '?',
+isPTBR: (jogo.region === 'BRA' || jogo.regiao === 'BRA' || (jogo.nome && jogo.nome.includes('PT-BR'))) || false,
+tipoPTBR: '',
+isDublado: false,
+isLegendado: false,
+url: url,
+tipo: 'ps2'
+};
+}).filter(jogo => jogo.url && jogo.url.startsWith('http')); // Filtra apenas com URL válida
+
+console.log('Jogos PS2 válidos:', todosJogosPS2.length);
+
+todosJogosPS2.sort((a, b) => a.nome.localeCompare(b.nome));
+jogosFiltradosPS2 = [...todosJogosPS2];
+renderizarJogosPS2();
+localStorage.setItem('jogos_ps2_cache', JSON.stringify(todosJogosPS2));
+ps2Carregado = true;
+
+atualizarProgressoManual(100);
+setTimeout(() => {
+loadingScreen.style.display = 'none';
+showToast(`🎮 ${todosJogosPS2.length} jogos PS2 carregados!`);
+}, 500);
+
+} catch (error) {
+console.error('Erro ao carregar jogos PS2:', error);
+loadingScreen.style.display = 'none';
+showToast('❌ Erro ao carregar jogos PS2');
+// Mostra mensagem na grid
+const container = document.getElementById('gamesGrid-ps2');
+container.innerHTML = `
+<div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px;">
+<i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #ef4444; margin-bottom: 20px;"></i>
+<h3 style="color: var(--ps4-white); margin-bottom: 10px;">Erro ao carregar jogos PS2</h3>
+<p style="color: var(--ps4-gray); margin-bottom: 20px;">${error.message}</p>
+<button class="install-btn" onclick="carregarJogosPS2()" style="max-width: 200px; margin: 0 auto;">
+<i class="fas fa-redo"></i> TENTAR NOVAMENTE
+</button>
+</div>
+`;
+}
+}
+
+function renderizarJogosPS2() {
+const inicio = (currentPagePS2 - 1) * jogosPorPagina;
+const fim = inicio + jogosPorPagina;
+const jogosPagina = jogosFiltradosPS2.slice(inicio, fim);
+const container = document.getElementById('gamesGrid-ps2');
+
+if (jogosPagina.length === 0 && todosJogosPS2.length > 0) {
+container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px;"><i class="fas fa-search" style="font-size: 48px; color: var(--ps4-gray); margin-bottom: 20px;"></i><h3 style="color: var(--ps4-white); margin-bottom: 10px;">Nenhum jogo encontrado</h3><p style="color: var(--ps4-gray);">Tente buscar por outro termo.</p></div>`;
+document.getElementById('pagination-ps2').style.display = 'none';
+return;
+}
+
+if (jogosPagina.length === 0) {
+container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px;"><i class="fas fa-gamepad" style="font-size: 48px; color: var(--ps4-gray); margin-bottom: 20px;"></i><h3 style="color: var(--ps4-white); margin-bottom: 10px;">Carregando jogos PS2...</h3><p style="color: var(--ps4-gray);">Aguarde enquanto carregamos o catálogo.</p></div>`;
+document.getElementById('pagination-ps2').style.display = 'none';
+return;
+}
+
+let html = '';
+for (const jogo of jogosPagina) {
+const favKey = jogo.nome + '|' + jogo.title_id;
+const isFav = favoritosPS2.includes(favKey);
+let badgeClass = 'region-badge';
+let badgeIcon = 'globe';
+let badgeText = jogo.regiao;
+if (jogo.isPTBR) { badgeClass = 'dublado-badge'; badgeIcon = 'flag'; badgeText = 'PTBR'; }
+
+html += `
+<div class="game-card">
+<div class="game-cover-container">
+<img class="game-cover" src="${jogo.capa}" alt="${jogo.nome}" loading="lazy" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x400/1e293b/ffffff?text=PS2'">
+<div class="game-badges">
+<div class="${badgeClass}"><i class="fas fa-${badgeIcon}"></i> ${badgeText}</div>
+${jogo.title_id !== 'N/A' ? `<div class="title-id-badge"><i class="fas fa-id-card"></i> ${jogo.title_id}</div>` : ''}
+</div>
+<button class="game-fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavoritoPS2('${jogo.nome.replace(/'/g, "\\'")}', '${jogo.title_id.replace(/'/g, "\\'")}', this)"><i class="fas fa-heart"></i></button>
+</div>
+<div class="game-info">
+<h3 class="game-title">${jogo.nome}</h3>
+<div class="game-meta">
+<div class="game-size"><i class="fas fa-hdd"></i> ${jogo.tamanho}</div>
+<div style="color: var(--ps4-gray);">PS2 CLASSIC</div>
+</div>
+<button class="install-btn" onclick="abrirModalJogoPS2('${jogo.nome.replace(/'/g, "\\'")}', '${jogo.title_id.replace(/'/g, "\\'")}')"><i class="fas fa-info-circle"></i> DETALHES</button>
+</div>
+</div>
+`;
+}
+container.innerHTML = html;
+
+const totalPaginas = Math.ceil(jogosFiltradosPS2.length / jogosPorPagina);
+document.getElementById('pageInfo-ps2').textContent = `Página ${currentPagePS2} de ${totalPaginas}`;
+if (totalPaginas > 1) {
+document.getElementById('pagination-ps2').style.display = 'flex';
+document.getElementById('prevBtn-ps2').disabled = currentPagePS2 === 1;
+document.getElementById('nextBtn-ps2').disabled = currentPagePS2 === totalPaginas;
+} else {
+document.getElementById('pagination-ps2').style.display = 'none';
+}
+}
+
+function filtrarJogosPS2() {
+const termoBusca = document.getElementById('search-ps2').value.toLowerCase().trim();
+jogosFiltradosPS2 = todosJogosPS2.filter(jogo => {
+let passaFiltro = false;
+switch (filtroAtualPS2) {
+case 'todos': passaFiltro = true; break;
+case 'fav': { const favKey = jogo.nome + '|' + jogo.title_id; passaFiltro = favoritosPS2.includes(favKey); break; }
+case 'USA': passaFiltro = jogo.regiao === 'USA' || jogo.regiao === 'US'; break;
+case 'EUR': passaFiltro = jogo.regiao === 'EUR' || jogo.regiao === 'EU'; break;
+case 'PTBR': passaFiltro = jogo.isPTBR === true; break;
+default: passaFiltro = true;
+}
+if (passaFiltro && termoBusca) passaFiltro = verificarCorrespondencia(jogo, termoBusca);
+return passaFiltro;
+});
+currentPagePS2 = 1;
+renderizarJogosPS2();
+}
+
+function mudarFiltroPS2(novoFiltro, elemento) {
+document.querySelectorAll('#tab-ps2 .filter-btn').forEach(btn => btn.classList.remove('active'));
+elemento.classList.add('active');
+filtroAtualPS2 = novoFiltro;
+filtrarJogosPS2();
+}
+
+function mudarPaginaPS2(direcao) {
+const totalPaginas = Math.ceil(jogosFiltradosPS2.length / jogosPorPagina);
+const novaPagina = currentPagePS2 + direcao;
+if (novaPagina >= 1 && novaPagina <= totalPaginas) {
+currentPagePS2 = novaPagina;
+renderizarJogosPS2();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+}
+
+function toggleFavoritoPS2(nomeJogo, titleId, elemento) {
+const favKey = nomeJogo + '|' + titleId;
+const index = favoritosPS2.indexOf(favKey);
+if (index === -1) { favoritosPS2.push(favKey); elemento.classList.add('active'); showToast('❤️ Adicionado aos favoritos'); }
+else { favoritosPS2.splice(index, 1); elemento.classList.remove('active'); showToast('💔 Removido dos favoritos'); }
+localStorage.setItem('ps2_favorites', JSON.stringify(favoritosPS2));
+if (filtroAtualPS2 === 'fav') filtrarJogosPS2();
+}
+
+function abrirModalJogoPS2(nomeJogo, titleId) {
+jogoAtual = todosJogosPS2.find(j => j.nome === nomeJogo && j.title_id === titleId);
+if (!jogoAtual) jogoAtual = todosJogosPS2.find(j => j.nome === nomeJogo);
+if (!jogoAtual) return;
+
+const modalContent = document.getElementById('modalContent');
+const favKey = jogoAtual.nome + '|' + jogoAtual.title_id;
+
+modalContent.innerHTML = `
+<div style="max-width: 500px; margin: 0 auto;">
+<div style="text-align: center; margin-bottom: 20px;">
+<img src="${jogoAtual.capa}" alt="${jogoAtual.nome}" style="width: 100%; max-width: 280px; border-radius: 20px; border: 2px solid var(--ps4-border);">
+</div>
+<h2 style="color: white; font-size: 18px; margin-bottom: 10px; text-align: center;">${jogoAtual.nome}</h2>
+<div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 20px;">
+<button class="control-btn" onclick="compartilharJogo()" style="background: linear-gradient(135deg, #059669, #10b981);"><i class="fas fa-share-alt"></i></button>
+<button class="control-btn ${favoritosPS2.includes(favKey) ? 'active' : ''}" onclick="toggleFavoritoPS2('${jogoAtual.nome.replace(/'/g, "\\'")}', '${jogoAtual.title_id.replace(/'/g, "\\'")}', this)" style="background: ${favoritosPS2.includes(favKey) ? '#ec4899' : 'rgba(255,255,255,0.05)'}"><i class="fas fa-heart"></i></button>
+</div>
+<div style="background: #1e293b; border-radius: 16px; padding: 15px; margin-bottom: 20px;">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+<div style="text-align: center;">
+<div style="color: var(--ps4-gray); font-size: 10px;">REGIÃO</div>
+<div style="color: var(--ps4-accent); font-weight: 700;">${jogoAtual.regiao}</div>
+</div>
+<div style="text-align: center;">
+<div style="color: var(--ps4-gray); font-size: 10px;">TAMANHO</div>
+<div style="color: var(--ps4-gold); font-weight: 700;">${jogoAtual.tamanho}</div>
+</div>
+<div style="text-align: center;">
+<div style="color: var(--ps4-gray); font-size: 10px;">TITLE ID</div>
+<div style="color: white; font-weight: 700;">${jogoAtual.title_id}</div>
+</div>
+<div style="text-align: center;">
+<div style="color: var(--ps4-gray); font-size: 10px;">PLATAFORMA</div>
+<div style="color: #10b981; font-weight: 700;">PS2 CLASSIC</div>
+</div>
+</div>
+</div>
+<div style="background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 15px;">
+<h3 style="color: var(--ps4-gold); font-size: 14px; margin-bottom: 10px;"><i class="fas fa-download"></i> DOWNLOAD</h3>
+<div style="display: flex; gap: 8px;">
+<button class="install-btn" onclick="baixarJogo('${jogoAtual.url.replace(/'/g, "\\'")}', '${jogoAtual.nome.replace(/'/g, "\\'")}')" style="flex: 1;"><i class="fas fa-download"></i> DOWNLOAD</button>
+<button class="install-btn" onclick="enviarParaPS4('${jogoAtual.url.replace(/'/g, "\\'")}', '${jogoAtual.nome.replace(/'/g, "\\'")}')" style="background: var(--ps4-gold); color: #000; flex: 1;"><i class="fab fa-playstation"></i> PS4</button>
+</div>
+</div>
+</div>
+`;
+document.getElementById('gameModal').style.display = 'block';
+document.body.style.overflow = 'hidden';
+}
+
+function renderizarJogos() {
+const inicio = (currentPage - 1) * jogosPorPagina;
+const fim = inicio + jogosPorPagina;
+const jogosPagina = jogosFiltrados.slice(inicio, fim);
+const container = document.getElementById('gamesGrid');
+
+if (jogosPagina.length === 0) {
+container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px;"><i class="fas fa-gamepad" style="font-size: 48px; color: var(--ps4-gray); margin-bottom: 20px;"></i><h3 style="color: var(--ps4-white); margin-bottom: 10px;">Nenhum jogo encontrado</h3><p style="color: var(--ps4-gray);">Tente buscar por: god of war, the last of us, gta, etc.</p></div>`;
+document.getElementById('pagination').style.display = 'none';
+return;
+}
+
+let html = '';
+for (const jogo of jogosPagina) {
+const favKey = jogo.nome + '|' + jogo.title_id;
+const isFav = favoritos.includes(favKey);
+let badgeClass = 'region-badge';
+let badgeIcon = 'globe';
+let badgeText = jogo.regiao;
+if (jogo.isDublado) { badgeClass = 'dublado-badge'; badgeIcon = 'microphone-alt'; badgeText = 'DUBLADO'; }
+else if (jogo.isLegendado) { badgeClass = 'legendado-badge'; badgeIcon = 'closed-captioning'; badgeText = 'LEGENDADO'; }
+
+html += `
+<div class="game-card">
+<div class="game-cover-container">
+<img class="game-cover" src="${jogo.capa}" alt="${jogo.nome}" loading="lazy" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x400/1e293b/ffffff?text=PS4'">
+<div class="game-badges">
+<div class="${badgeClass}"><i class="fas fa-${badgeIcon}"></i> ${badgeText}</div>
+${jogo.title_id !== 'N/A' ? `<div class="title-id-badge"><i class="fas fa-id-card"></i> ${jogo.title_id}</div>` : ''}
+</div>
+<button class="game-fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorito('${jogo.nome.replace(/'/g, "\\'")}', '${jogo.title_id.replace(/'/g, "\\'")}', this)"><i class="fas fa-heart"></i></button>
+</div>
+<div class="game-info">
+<h3 class="game-title">${jogo.nome}</h3>
+<div class="game-meta">
+<div class="game-size"><i class="fas fa-hdd"></i> ${jogo.tamanho}</div>
+<div style="color: var(--ps4-gray);">${jogo.tipo === 'base' ? 'BASE+UPDATE' : jogo.tipo === 'update' ? 'UPDATE' : jogo.tipo === 'dublado' ? 'DUBLADO' : jogo.tipo === 'legendado' ? 'LEGENDADO' : jogo.tipo === 'modmenu' ? 'MOD MENU' : 'JOGO'}</div>
+</div>
+<button class="install-btn" onclick="abrirModalJogo('${jogo.nome.replace(/'/g, "\\'")}', '${jogo.title_id.replace(/'/g, "\\'")}')"><i class="fas fa-info-circle"></i> DETALHES</button>
+</div>
+</div>
+`;
+}
+container.innerHTML = html;
+
+const totalPaginas = Math.ceil(jogosFiltrados.length / jogosPorPagina);
+document.getElementById('pageInfo').textContent = `Página ${currentPage} de ${totalPaginas}`;
+if (totalPaginas > 1) {
+document.getElementById('pagination').style.display = 'flex';
+document.getElementById('prevBtn').disabled = currentPage === 1;
+document.getElementById('nextBtn').disabled = currentPage === totalPaginas;
+} else {
+document.getElementById('pagination').style.display = 'none';
+}
+}
+
+function filtrarJogos() {
+const termoBusca = document.getElementById('search').value.toLowerCase().trim();
+jogosFiltrados = todosJogos.filter(jogo => {
+let passaFiltro = false;
+switch (filtroAtual) {
+case 'todos': passaFiltro = true; break;
+case 'fav': { const favKey = jogo.nome + '|' + jogo.title_id; passaFiltro = favoritos.includes(favKey); break; }
+case 'USA': passaFiltro = jogo.regiao === 'USA' || jogo.regiao === 'US'; break;
+case 'EUR': passaFiltro = jogo.regiao === 'EUR' || jogo.regiao === 'EU'; break;
+case 'PTBR': passaFiltro = jogo.isPTBR === true;
+if (passaFiltro && subFiltroAtual === 'dublados') passaFiltro = jogo.isDublado === true;
+else if (passaFiltro && subFiltroAtual === 'legendados') passaFiltro = jogo.isLegendado === true;
+break;
+default: passaFiltro = true;
+}
+if (passaFiltro && termoBusca) passaFiltro = verificarCorrespondencia(jogo, termoBusca);
+return passaFiltro;
+});
+currentPage = 1;
+renderizarJogos();
+}
+
+function mudarFiltro(novoFiltro, elemento) {
+document.querySelectorAll('#tab-ps4 .filter-btn').forEach(btn => btn.classList.remove('active'));
+elemento.classList.add('active');
+filtroAtual = novoFiltro;
+const ptbrSubfilters = document.getElementById('ptbrSubfilters');
+if (novoFiltro === 'PTBR') ptbrSubfilters.classList.add('active');
+else ptbrSubfilters.classList.remove('active');
+filtrarJogos();
+}
+
+function mudarSubFiltro(novoSubFiltro, elemento) {
+document.querySelectorAll('.subfilter-btn').forEach(btn => btn.classList.remove('active'));
+elemento.classList.add('active');
+subFiltroAtual = novoSubFiltro;
+filtrarJogos();
+}
+
+function mudarPagina(direcao) {
+const totalPaginas = Math.ceil(jogosFiltrados.length / jogosPorPagina);
+const novaPagina = currentPage + direcao;
+if (novaPagina >= 1 && novaPagina <= totalPaginas) {
+currentPage = novaPagina;
+renderizarJogos();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+}
+
+function toggleFavorito(nomeJogo, titleId, elemento) {
+const favKey = nomeJogo + '|' + titleId;
+const index = favoritos.indexOf(favKey);
+if (index === -1) { favoritos.push(favKey); elemento.classList.add('active'); showToast('❤️ Adicionado aos favoritos'); }
+else { favoritos.splice(index, 1); elemento.classList.remove('active'); showToast('💔 Removido dos favoritos'); }
+localStorage.setItem('ps4_favorites', JSON.stringify(favoritos));
+if (filtroAtual === 'fav') filtrarJogos();
+}
+
+function isRDR2WithModMenu(jogo) { return jogo && jogo.title_id === 'CUSA03041'; }
+function isGTAVWithModMenu(jogo) { return jogo && (jogo.title_id === 'CUSA00411' || jogo.title_id === 'CUSA00419'); }
+
+function abrirModalJogo(nomeJogo, titleId) {
+jogoAtual = todosJogos.find(j => j.nome === nomeJogo && j.title_id === titleId);
+if (!jogoAtual) jogoAtual = todosJogos.find(j => j.nome === nomeJogo);
+if (!jogoAtual) return;
+
+updatesDoJogoAtual = todasUpdates.filter(up => up.title_id === jogoAtual.title_id);
+const modalContent = document.getElementById('modalContent');
+const favKey = jogoAtual.nome + '|' + jogoAtual.title_id;
+const isGTAV = isGTAVWithModMenu(jogoAtual);
+const isRDR2 = isRDR2WithModMenu(jogoAtual);
+
+let modMenuHTML = '';
+if (isGTAV && modMenuGTAV.length > 0) {
+modMenuHTML += `<div style="margin-bottom: 20px;"><h3 style="color: var(--ps4-white); margin-bottom: 10px;"><i class="fas fa-bolt"></i> Mod Menu GTA V</h3><div style="background: linear-gradient(145deg, #2d1b3a, #1e293b); border-radius: 12px; padding: 15px; border: 2px solid #a855f7;"><p style="color: #e9d5ff; font-size: 13px; margin-bottom: 10px;">⚡ Mod Menu para GTA V - Versão 1.56</p><div style="display: flex; gap: 8px;"><button class="install-btn" onclick="baixarJogo('${modMenuGTAV[0].url.replace(/'/g, "\\'")}', 'Mod Menu GTA V 1.56')" style="background: linear-gradient(135deg, #a855f7, #d946ef); flex: 1;"><i class="fas fa-download"></i> DOWNLOAD</button><button class="install-btn" onclick="enviarParaPS4('${modMenuGTAV[0].url.replace(/'/g, "\\'")}', 'Mod Menu GTA V 1.56')" style="background: var(--ps4-gold); color: #000; flex: 1;"><i class="fab fa-playstation"></i> PS4</button></div></div></div>`;
+}
+if (isRDR2 && MOD_MENU_RDR2) {
+modMenuHTML += `<div style="margin-bottom: 20px;"><h3 style="color: var(--ps4-white); margin-bottom: 10px;"><i class="fas fa-bolt"></i> Mod Menu RDR2</h3><div style="background: linear-gradient(145deg, #3a1b2a, #1e293b); border-radius: 12px; padding: 15px; border: 2px solid #ef4444;"><p style="color: #fecaca; font-size: 13px; margin-bottom: 10px;">🤠 Mod Menu para Red Dead Redemption 2</p><div style="display: flex; gap: 8px;"><button class="install-btn" onclick="baixarJogo('${MOD_MENU_RDR2.url.replace(/'/g, "\\'")}', 'Mod Menu RDR2')" style="background: linear-gradient(135deg, #dc2626, #ef4444); flex: 1;"><i class="fas fa-download"></i> DOWNLOAD</button><button class="install-btn" onclick="enviarParaPS4('${MOD_MENU_RDR2.url.replace(/'/g, "\\'")}', 'Mod Menu RDR2')" style="background: var(--ps4-gold); color: #000; flex: 1;"><i class="fab fa-playstation"></i> PS4</button></div></div></div>`;
+}
+
+let updatesHTML = '';
+if (updatesDoJogoAtual.length > 0) {
+updatesHTML = `<div class="updates-section"><div class="updates-title"><i class="fas fa-sync-alt"></i> Updates (${updatesDoJogoAtual.length})</div>`;
+updatesDoJogoAtual.forEach(up => {
+updatesHTML += `<div class="update-item"><div class="update-item-header"><span class="update-item-name">${up.nome}</span><span class="update-item-version">v${up.versao}</span></div><div class="update-item-size"><i class="fas fa-hdd"></i> ${up.tamanho}</div><button class="update-download-btn" onclick="baixarUpdate('${up.url.replace(/'/g, "\\'")}', '${up.nome.replace(/'/g, "\\'")}')"><i class="fas fa-download"></i> BAIXAR UPDATE</button></div>`;
+});
+updatesHTML += `</div>`;
+}
+
+modalContent.innerHTML = `
+<div style="max-width: 500px; margin: 0 auto;">
+<div style="text-align: center; margin-bottom: 20px;">
+<img src="${jogoAtual.capa}" alt="${jogoAtual.nome}" style="width: 100%; max-width: 280px; border-radius: 20px; border: 2px solid var(--ps4-border);">
+</div>
+<h2 style="color: white; font-size: 18px; margin-bottom: 10px; text-align: center;">${jogoAtual.nome}</h2>
+<div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 20px;">
+<button class="control-btn" onclick="compartilharJogo()" style="background: linear-gradient(135deg, #059669, #10b981);"><i class="fas fa-share-alt"></i></button>
+<button class="control-btn ${favoritos.includes(favKey) ? 'active' : ''}" onclick="toggleFavorito('${jogoAtual.nome.replace(/'/g, "\\'")}', '${jogoAtual.title_id.replace(/'/g, "\\'")}', this)" style="background: ${favoritos.includes(favKey) ? '#ec4899' : 'rgba(255,255,255,0.05)'}"><i class="fas fa-heart"></i></button>
+</div>
+<div style="background: #1e293b; border-radius: 16px; padding: 15px; margin-bottom: 20px;">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+<div style="text-align: center;"><div style="color: var(--ps4-gray); font-size: 10px;">REGIÃO</div><div style="color: var(--ps4-accent); font-weight: 700;">${jogoAtual.regiao}</div></div>
+<div style="text-align: center;"><div style="color: var(--ps4-gray); font-size: 10px;">TAMANHO</div><div style="color: var(--ps4-gold); font-weight: 700;">${jogoAtual.tamanho}</div></div>
+<div style="text-align: center;"><div style="color: var(--ps4-gray); font-size: 10px;">TITLE ID</div><div style="color: white; font-weight: 700;">${jogoAtual.title_id}</div></div>
+<div style="text-align: center;"><div style="color: var(--ps4-gray); font-size: 10px;">VERSÃO</div><div style="color: #10b981; font-weight: 700;">v${jogoAtual.versao}</div></div>
+</div>
+</div>
+<div style="background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 15px;">
+<h3 style="color: var(--ps4-gold); font-size: 14px; margin-bottom: 10px;"><i class="fas fa-download"></i> DOWNLOAD</h3>
+<div style="display: flex; gap: 8px;">
+<button class="install-btn" onclick="baixarJogo('${jogoAtual.url.replace(/'/g, "\\'")}', '${jogoAtual.nome.replace(/'/g, "\\'")}')" style="flex: 1;"><i class="fas fa-download"></i> DOWNLOAD</button>
+<button class="install-btn" onclick="enviarParaPS4('${jogoAtual.url.replace(/'/g, "\\'")}', '${jogoAtual.nome.replace(/'/g, "\\'")}')" style="background: var(--ps4-gold); color: #000; flex: 1;"><i class="fab fa-playstation"></i> PS4</button>
+</div>
+</div>
+${modMenuHTML}${updatesHTML}
+</div>
+`;
+document.getElementById('gameModal').style.display = 'block';
+document.body.style.overflow = 'hidden';
+}
+
+function fecharModal() {
+document.getElementById('gameModal').style.display = 'none';
+document.body.style.overflow = 'auto';
+jogoAtual = null;
+updatesDoJogoAtual = [];
+}
+
+function compartilharJogo() {
+if (jogoAtual && navigator.share) {
+navigator.share({ title: jogoAtual.nome, text: `${jogoAtual.nome} - PS4`, url: window.location.href });
+} else {
+showToast('✅ Link copiado!');
+}
+}
+
+function baixarJogo(url, nomeJogo) {
+if (!url) { showToast('❌ URL não disponível'); return; }
+iniciarDownload(url, nomeJogo);
+fecharModal();
+}
+
+function baixarUpdate(url, nomeUpdate) {
+if (!url) { showToast('❌ URL não disponível'); return; }
+iniciarDownload(url, `UPDATE: ${nomeUpdate}`);
+}
+
+function carregarConfigPS4() {
+const config = JSON.parse(localStorage.getItem('ps4_config')) || { ip: '', port: '12801' };
+ps4Config = config;
+if (config.ip) {
+document.getElementById('currentIp').textContent = config.ip;
+document.getElementById('ps4Ip').value = config.ip;
+document.getElementById('ps4ConnectedBadge').style.display = 'flex';
+}
+}
+
+function salvarConfigPS4() {
+const ip = document.getElementById('ps4Ip').value.trim();
+// Porta sempre usa o valor padrão 12801 (oculto)
+const port = '12801';
+if (!ip) { showToast('⚠️ Digite o IP'); return; }
+if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) { showToast('❌ IP inválido'); return; }
+ps4Config.ip = ip;
+ps4Config.port = port;
+localStorage.setItem('ps4_config', JSON.stringify(ps4Config));
+document.getElementById('currentIp').textContent = ip;
+document.getElementById('ps4ConnectedBadge').style.display = 'flex';
+showToast('✅ Configuração salva!');
+
+// Se houver um envio pendente, executa agora
+if (pendingPkgUrl && pendingNomeJogo) {
+const url = pendingPkgUrl;
+const nome = pendingNomeJogo;
+// Limpa as variáveis pendentes antes de chamar
+pendingPkgUrl = null;
+pendingNomeJogo = null;
+// Chama a função de envio com os dados salvos
+enviarParaPS4(url, nome);
+} else {
+fecharInstaladorPS4();
+}
+}
+
+async function testarConexaoPS4() {
+const ip = document.getElementById('ps4Ip').value.trim();
+// Porta sempre usa o valor padrão 12801 (oculto)
+const port = '12801';
+if (!ip) { showToast('⚠️ Digite o IP'); return; }
+const statusDiv = document.getElementById('ps4Status');
+statusDiv.style.display = 'block';
+statusDiv.className = 'ps4-status';
+statusDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testando...';
+try {
+const controller = new AbortController();
+setTimeout(() => controller.abort(), 5000);
+await fetch(`http://${ip}:${port}/favicon.ico`, { method: 'HEAD', signal: controller.signal, mode: 'no-cors' });
+statusDiv.className = 'ps4-status success';
+statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> Conexão OK!';
+showToast('✅ PS4 conectado!');
+} catch (error) {
+statusDiv.className = 'ps4-status error';
+statusDiv.innerHTML = '<i class="fas fa-times-circle"></i> Falha na conexão';
+showToast('❌ Falha na conexão');
+}
+}
+
+async function enviarParaPS4(pkgUrl, nomeJogo) {
+// Se NÃO estiver configurado, salva os dados e abre o modal
+if (!ps4Config.ip || !ps4Config.port) {
+pendingPkgUrl = pkgUrl;
+pendingNomeJogo = nomeJogo;
+showToast('⚙️ Configure o IP para enviar');
+abrirInstaladorPS4();
+return;
+}
+
+// Se JÁ estiver configurado, envia direto
+const urlHttp = converterParaHttp(pkgUrl);
+showToast(`📤 Enviando para PS4: ${nomeJogo}`);
+try {
+await fetch(`http://${ps4Config.ip}:${ps4Config.port}/api/install`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ type: "direct", packages: [urlHttp] })
+});
+showToast('✅ Comando enviado para PS4!');
+historicoDownloads.unshift({ nome: `PS4: ${nomeJogo}`, data: new Date().toLocaleString(), url: urlHttp, tipo: 'ps4' });
+localStorage.setItem('download_history', JSON.stringify(historicoDownloads));
+} catch (error) {
+showToast('❌ Falha ao enviar');
+// Usa o customConfirm ao invés do confirm nativo
+customConfirm('Baixar Localmente?', (confirmado) => {
+if (confirmado) {
+baixarJogo(pkgUrl, nomeJogo);
+}
+}, 'confirm');
+}
+}
+
+async function enviarLinkManualPS4() {
+const link = document.getElementById('ps4ManualLink').value.trim();
+const ip = document.getElementById('ps4Ip').value.trim() || ps4Config.ip;
+// Porta sempre usa o valor padrão 12801 (oculto)
+const port = '12801';
+if (!link) { showToast('⚠️ Cole um link'); return; }
+if (!ip || !port) { showToast('❌ Configure o PS4'); abrirInstaladorPS4(); return; }
+const linkHttp = converterParaHttp(link);
+showToast('📤 Enviando para PS4...');
+try {
+await fetch(`http://${ip}:${port}/api/install`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ type: "direct", packages: [linkHttp] })
+});
+showToast('✅ Enviado para PS4!');
+document.getElementById('ps4ManualLink').value = '';
+} catch (error) {
+showToast('❌ Falha ao enviar');
+}
+}
+
+function abrirInstaladorPS4() {
+document.getElementById('ps4InstallerModal').style.display = 'block';
+document.body.style.overflow = 'hidden';
+document.getElementById('ps4Ip').value = ps4Config.ip || '';
+}
+
+function fecharInstaladorPS4() {
+document.getElementById('ps4InstallerModal').style.display = 'none';
+document.body.style.overflow = 'auto';
+}
+
+function abrirDownloadDireto() {
+document.getElementById('directDownloadModal').style.display = 'block';
+document.body.style.overflow = 'hidden';
+}
+
+function fecharDownloadDireto() {
+document.getElementById('directDownloadModal').style.display = 'none';
+document.body.style.overflow = 'auto';
+}
+
+function iniciarDownloadDireto() {
+const url = document.getElementById('downloadUrl').value.trim();
+if (!url) { showToast('⚠️ Cole um link'); return; }
+if (!url.startsWith('http')) { showToast('❌ URL inválida'); return; }
+const nomeArquivo = url.split('/').pop() || 'arquivo.pkg';
+iniciarDownload(url, `Direto: ${nomeArquivo}`);
+document.getElementById('downloadUrl').value = '';
+fecharDownloadDireto();
+}
+
+function abrirHistorico() {
+if (historicoDownloads.length === 0) { showToast('📭 Histórico vazio'); return; }
+let historicoHTML = '';
+historicoDownloads.slice(0, 20).forEach(item => {
+historicoHTML += `<div style="background: #1e293b; border-radius: 10px; padding: 10px; margin-bottom: 6px;"><div style="display: flex; justify-content: space-between;"><span style="font-weight: bold; color: white; font-size: 12px;">${item.nome}</span><span style="color: var(--ps4-gray); font-size: 9px;">${item.data}</span></div></div>`;
+});
+const modalContent = `<div><h2 style="color: white; margin-bottom: 15px; font-size: 18px;">Histórico (${historicoDownloads.length})</h2><div style="max-height: 350px; overflow-y: auto;">${historicoHTML}</div><button class="install-btn" onclick="limparHistorico()" style="margin-top: 15px; background: #dc2626;"><i class="fas fa-trash"></i> LIMPAR</button></div>`;
+abrirModalPersonalizado(modalContent);
+}
+
+function abrirModalPersonalizado(conteudo) {
+let modal = document.getElementById('modalPersonalizado');
+if (!modal) {
+modal = document.createElement('div');
+modal.id = 'modalPersonalizado';
+modal.className = 'direct-download-modal';
+modal.innerHTML = `<button class="modal-close" onclick="fecharModalPersonalizado()"><i class="fas fa-times"></i></button><div class="modal-content-wrapper" id="modalPersonalizadoContent"></div>`;
+document.body.appendChild(modal);
+}
+document.getElementById('modalPersonalizadoContent').innerHTML = conteudo;
+modal.style.display = 'block';
+document.body.style.overflow = 'hidden';
+}
+
+function fecharModalPersonalizado() {
+const modal = document.getElementById('modalPersonalizado');
+if (modal) {
+modal.style.display = 'none';
+document.body.style.overflow = 'auto';
+}
+}
+
+function limparHistorico() {
+// Usa o customConfirm ao invés do confirm nativo
+customConfirm('Limpar histórico?', (confirmado) => {
+if (confirmado) {
+historicoDownloads = [];
+localStorage.setItem('download_history', JSON.stringify(historicoDownloads));
+showToast('🗑️ Histórico limpo');
+fecharModalPersonalizado();
+}
+}, 'danger');
+}
+
+function abrirInfo() {
+document.getElementById('infoModal').style.display = 'block';
+document.body.style.overflow = 'hidden';
+}
+
+function fecharInfo() {
+document.getElementById('infoModal').style.display = 'none';
+document.body.style.overflow = 'auto';
+}
+
+function mostrarErro(mensagem) {
+loadingScreen.innerHTML = `<div style="text-align: center;"><i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #ef4444;"></i><h3 style="color: white;">${mensagem}</h3><button class="install-btn" onclick="location.reload()" style="margin-top: 20px;">Tentar Novamente</button></div>`;
+loadingScreen.style.display = 'flex';
+}
+
+function mudarAba(aba) {
+document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+if (aba === 'ps4') {
+document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+document.getElementById('tab-ps4').classList.add('active');
+} else if (aba === 'ps2') {
+document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+document.getElementById('tab-ps2').classList.add('active');
+if (!ps2Carregado) {
+carregarJogosPS2();
+}
+}
+}
+
+document.getElementById('confirmAccessBtn').addEventListener('click', function() {
+if (accessOverlay) accessOverlay.style.display = 'none';
+loadingScreen.style.display = 'flex';
+atualizarProgressoManual(0);
+carregarConfigPS4();
+document.getElementById('search').addEventListener('input', filtrarJogos);
+document.getElementById('search-ps2').addEventListener('input', filtrarJogosPS2);
+carregarJogos();
+showToast('✅ Bem-vindo à MJ PS4 STORE! Carregando catálogo...');
+});
+
+(function(){
+let adBlockDetected = false;
+function testAdBlock(callback) {
+const bait = document.createElement('div');
+bait.className = 'adsbox';
+bait.style.cssText = 'width:1px;height:1px;position:absolute;left:-9999px;top:-9999px;';
+document.body.appendChild(bait);
+setTimeout(() => {
+const isBlocked = getComputedStyle(bait).display === 'none' || bait.offsetParent === null;
+document.body.removeChild(bait);
+callback(isBlocked);
+}, 100);
+}
+function showOverlay() {
+document.getElementById('ab-overlay').style.display = 'flex';
+document.body.style.pointerEvents = 'none';
+document.getElementById('ab-overlay').style.pointerEvents = 'all';
+}
+function showThanks() {
+document.getElementById('ab-thanks').style.display = 'block';
+setTimeout(() => { document.getElementById('ab-thanks').style.display = 'none'; }, 6000);
+}
+window.addEventListener('load', () => {
+const hadAdblock = localStorage.getItem('hadAdblock') === 'true';
+testAdBlock(result => {
+adBlockDetected = result;
+if (adBlockDetected) showOverlay();
+else if (hadAdblock) { showThanks(); localStorage.removeItem('hadAdblock'); }
+});
+});
+document.getElementById('ab-reload')?.addEventListener('click', () => {
+localStorage.setItem('hadAdblock', 'true');
+location.reload();
+});
+})();
+
+console.log('🎮 MJ PS4 STORE - Versão otimizada para celular');
+</script>
+</body>
+</html>
+
